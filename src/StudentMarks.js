@@ -1,0 +1,192 @@
+import { type } from "@testing-library/user-event/dist/type";
+import React, { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
+import Layout from "./Layout";
+function StudentMarksAct()
+{
+  const navigate = useNavigate();
+ const [students, setStudents] = useState([]);
+  const [selectedStudent, setSelectedStudent] = useState("");
+  const[Studentmarks,GetStudentMarks]=useState([]);
+const [MarkKeys,studentmarkKey]= useState(null);
+  const handleStudentData = async () => {
+    try {
+      const response = await fetch("http://localhost:44304/api/StudentMaster/ForDropdown");
+      if (!response.ok) throw new Error("Failed to fetch students");
+      const data = await response.json();
+      setStudents(data);
+    } catch (error) {
+      console.error("Error fetching students:", error);
+    }
+  };
+ useEffect(() => {
+    handleStudentData();
+     GetStudentMarkData();
+  }, []);
+
+const handleSubmitMark = async(e)=>{
+    debugger
+ e.preventDefault();
+const form =e.target;
+const formData=new FormData(form);
+var datas={
+    StdId:formData.get("stname"),
+    Marks:formData.get("totalMark"),
+    Subject:formData.get("subject"),
+    minMark:formData.get("minMark"),
+    MarkKey:MarkKeys == null ? 0 : MarkKeys,
+
+}
+try{
+var response=await fetch(
+    
+"http://localhost:44304/api/StudentMaster/SaveStudentMarks",
+{
+    method:"POST",
+    headers:{"content-type":"application/json"
+},
+body:JSON.stringify(datas),
+}
+);
+
+        if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+        }
+
+        const data = await response.json();
+        console.log("Saved successfully:", data);
+        alert(data.Message);
+        GetStudentMarkData();
+         form.reset(); 
+}catch
+{
+  //console.error("Error saving form:", error);
+        alert("Failed to register student.");
+}
+
+}
+
+const GetStudentMarkData=async()=>{
+
+    try {
+      const response = await fetch(
+        "http://localhost:44304/api/StudentMaster/GetStudenMarkData"
+      );
+      if (!response.ok) throw new Error("Failed to fetch students");
+      const data = await response.json();
+      GetStudentMarks(data);
+    } catch (error) {
+      console.error("Error fetching students:", error);
+    }
+ 
+}
+const hadleEdit=async(StudentMarks)=>{
+    debugger
+      const form = document.getElementById("studentMarkForm");
+  form.reset();
+ document.querySelector("select[name='stname']").value = StudentMarks.StdId;
+  document.querySelector("input[name='subject']").value = StudentMarks.Subject;
+  document.querySelector("input[name='totalMark']").value = StudentMarks.Marks;
+  document.querySelector("input[name='minMark']").value = StudentMarks.minMark;
+
+studentmarkKey(StudentMarks.MarkKey);
+ document.getElementsByClassName("btnSubmin")[0].innerText = "Update"
+}
+const handleDeleteFunc=async(id)=>
+{
+    
+    if (!window.confirm("Are you sure you want to delete this student?")) return;
+    try{
+
+        var resp = await fetch(
+            "http://localhost:44304/api/StudentMaster/DeleteStudentMarks/"+id+"",
+            {method:"DELETE"},
+        )
+        debugger
+        if (!resp.ok) {
+            throw new Error(`HTTP error! status: ${resp.status}`);
+        }
+
+        const data = await resp.json();
+        alert(data.Message);
+        GetStudentMarkData();
+    }
+   catch (error) {
+        
+        alert("Failed to register student.");
+}
+}
+    return(
+      <Layout>
+<div>
+   
+            
+                    <form onSubmit={handleSubmitMark} id="studentMarkForm">
+                      <h3>Student Marks</h3>
+                        <div className="NameSec">
+                            <label>Student Name:</label>
+                            <select name="stname" className="input" value={selectedStudent} onChange={(e) => setSelectedStudent(e.target.value)}>
+                                <option value="">-- Select Student --</option>
+                                {students.map((stu) => (
+                                    <option key={stu.StdId} value={stu.StdId}>
+                                        {stu.St_Name}
+                                    </option>
+                                ))}
+                            </select>
+                            
+                        </div>
+                       
+                        <div className="DetailSection">
+                            <label>Subject:</label>
+                            <input type="text" name="subject" className="input" />
+                        </div>
+                         <div className="DetailSection">
+                            <label>Obtain Mark:</label>
+                            <input type="text" name="totalMark" className="input" />
+                        </div>
+                         <div className="DetailSection">
+                            <label>Paasing Marks:</label>
+                            <input type="text" name="minMark" className="input" />
+                        </div>
+                        
+                     <button type="submit" className="btnSubmin">Submit</button>
+                     <button type="button" className="btnMarks" onClick={() => navigate("/StudendRegistration")}> Student Registration  </button>
+                    </form>
+
+<div className="SecRecord">
+     <h3>Saved Students:</h3>
+      <table border="1" >
+        <thead>
+          <tr>
+           
+          
+            <th>Student Name</th>
+            <th>Subject Name</th>
+            <th>Total Obtain Mark</th>
+            <th>Passing Marks</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {Studentmarks.map((stu) => (
+            <tr>
+             
+             
+              <td>{stu.St_Name}</td>
+              <td>{stu.Subject}</td>
+              <td>{stu.Marks}</td>
+              <td>{stu.minMark}</td>
+              <td className="actionSec"><button onClick={()=>hadleEdit(stu)} className="BtnEdit">Edit</button>
+              <button  className="BtnDelete" onClick={()=>handleDeleteFunc(stu.MarkKey)}>Delete</button></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+</div>
+
+                </div>
+           
+</Layout>
+    )
+}
+export default StudentMarksAct;
