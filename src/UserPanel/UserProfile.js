@@ -10,6 +10,7 @@ function UserProfile()
     const [student, setStudent] = useState(null);
     const [StudData, setStudentData] = useState([]);
     var [profiledata,SetProfileData]=useState([]);
+    const[Attendace,SetAttendance]=useState([]);
     const navigate = useNavigate();
     const options = [
         { value: "1", label: "Math" },
@@ -169,9 +170,71 @@ const handleFileChange = (e) => {
 
     }
 
+    var hadleAttendanceOfStudent = async () => {
+
+        try {
+            const response = await fetch(
+                "http://localhost:44304/api/Attendance/GetTodayAttendanceData/" + localStorage.getItem("StudentId") + "",
+                { method: "Get" },
+            )
+
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+debugger
+            const data = await response.json();
+
+            SetAttendance(data.Table[0]);                   
+         //alert(data.Table[0].Intime)
+        }
+        catch (error) {
+
+            alert("Failed to get student.");
+        }
+    }
+
+    const HandelAttendace = async () => {
+        let now = new Date();
+
+        // Full datetime (C# will parse ISO string easily)
+        let datetime = now.toISOString();  // "2025-09-17T12:34:56.000Z"
+
+        // Only time (HH:mm:ss)
+        let timeOnly = now.toTimeString().split(" ")[0]; // "12:34:56"
+        var datas = {
+            StudentKey: localStorage.getItem("StudentId"),
+            AcademicYear: document.querySelector("select[name='AcademicYear']").value,
+            Attendancedate: datetime,
+            Intime: timeOnly,
+            CreatedBy: localStorage.getItem("StudentId"),
+        }
+try{
+        const response=await fetch("http://localhost:44304/api/Attendance/SaveAttendance",
+            {
+                method:"Post",
+                headers:{
+                         "content-type": "application/json"
+                },
+                body: JSON.stringify(datas),
+            }
+
+        );
+        const data = await response.json();
+            console.log("Saved successfully:", data);
+            alert(data.Message);
+            hadleAttendanceOfStudent();
+    }
+    catch(error)
+    {
+        alert(error.Message);
+    }
+
+}
     useEffect(() => {
         hadleDataofStudent();
         hadleProfileDataofStudent();
+        hadleAttendanceOfStudent()
+
     }, []);
 
 return(
@@ -187,6 +250,16 @@ return(
     margin-left: 30px;
     float: left;
     
+    }
+    .markAttendace{
+        float: right;
+    margin-right: 26px;
+    height: 40px;
+    padding: 11px;
+    border: none;
+    background: #388738;
+    color: white;
+    box-shadow: 1px 2px 10px 1px black;
     }
 .MainSection
 {
@@ -251,7 +324,7 @@ return(
     `}
 </style>
     <div >
-        <h1>User Profile</h1>
+        <h1>User Profile <button onClick={HandelAttendace} className="markAttendace"> {Attendace?.Intime ==null? "In Time Attendance":"Outime Attendance"}</button> </h1>
             <div className="PhotoSection">
                
                 <img src={`http://localhost:44304${student?.ProfileImage}`} />
