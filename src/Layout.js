@@ -337,6 +337,7 @@ height :45px;
          <button onClick={() => navigate("/StudentMarks")}>Add Marks</button>
         <button onClick={()=>navigate("/Admin/studycomponents")}>Study Material</button>
         <button onClick={()=>navigate("/Admin/MCQ")}>MCQ</button>
+        <button onClick={()=>navigate("/Admin/Student-Attendance-Details")}>Attendance </button>
 
          {/* <button onClick={() => navigate("/Login")}>Login</button> */}
         </nav>

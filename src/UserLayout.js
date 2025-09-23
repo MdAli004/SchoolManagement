@@ -395,6 +395,7 @@ background:none !important;
         <li><button onClick={()=>navigate("../getStudentReport/"+localStorage.getItem("StudentId")+"")} >Result</button></li>
         <li><button >Lecture</button></li>
         <li><button onClick={()=>navigate("/User/MCQ-Paper")} >MCQ</button></li>
+        <li><button onClick={()=>navigate("/User/Fee-Details")} >Fee Detail</button></li>
   
     </ul>
 </div>

@@ -1,10 +1,21 @@
 import { type } from "@testing-library/user-event/dist/type";
 import React, { useState, useEffect } from "react";
 import Layout from "../UserLayout";
-import { useParams,useNavigate } from "react-router-dom";
+import { useParams,useNavigate, Navigate } from "react-router-dom";
 import imagess from "../Media/attendance.png"
 function UserDashbaord()
 {
+    const navigate=useNavigate();
+
+
+
+
+ useEffect(() => {
+      //  hadleDataofStudent();
+       
+
+    }, []);
+
 
     return (
 
@@ -34,7 +45,7 @@ height:65px;
 
 }
 .Card a{
-width:100%}.Con strong
+width:100%;cursor:pointer}.Con strong
 {
     font-size: 22px;
     line-height: 3;
@@ -47,7 +58,7 @@ width:100%}.Con strong
             <div className="DetailSection">
                 <label>Academic Year</label>
                 <select className="input" name="AcademicYear"  >
-                    <option>Select Here..</option>
+                   
                     <option value="2025-26">2025-26</option>
                     <option value="2026-27">2026-27</option>
 
@@ -56,7 +67,7 @@ width:100%}.Con strong
 
             <div>
                 <div className="Card">
-                    <a>
+                    <a onClick={()=>navigate("/User/User-Attendance-Details")}>
                         <div className="icon card-body">
                             <img className="icon-Image" src={imagess} />
                         </div>
@@ -67,7 +78,7 @@ width:100%}.Con strong
 
                 </div>
                 <div className="Card">
-                    <a>
+                    <a onClick={()=> navigate("/User/studycomponents")}>
                         <div className="icon card-body">
                             <img className="icon-Image" src={imagess} />
                         </div>
@@ -76,8 +87,8 @@ width:100%}.Con strong
                         </div>
                     </a>
                 </div>
-                <div className="Card">
-                    <a>
+                <div className="Card" >
+                    <a onClick={()=> navigate("/User/studycomponents")}>
                         <div className="icon card-body">
                             <img className="icon-Image" src={imagess} />
                         </div>

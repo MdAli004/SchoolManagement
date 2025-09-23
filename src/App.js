@@ -18,6 +18,10 @@ import AllMCQPaper from './UserPanel/AllMCQPaper';
 import AllMCQPaperDetail from './UserPanel/MCQPaperDetail';
 import MCQResult from './UserPanel/MCQResult';
 import UserDashbaord from './UserPanel/Dashbaord';
+import FeeData from './UserPanel/FeeDetails';
+import GetAttendanceDetail from './UserPanel/AttendanceDetail';
+import GetAllAttendanceDetail from './AdminPanel/AttendanceDetail';
+import GetAllStudentAttendanceDetail from './AdminPanel/AttendanceDetail';
 function HomePage() {
   const navigate = useNavigate();
 
@@ -80,6 +84,9 @@ function App() {
         <Route path='/User/MCQ-Paper-Detail/:paperKey' element={<AllMCQPaperDetail />}/>
         <Route path='/User/MCQ-Result-Detail/:paperKey/:studentId' element={<MCQResult />}/>
         <Route path='/User/User-Dashboard' element={<UserDashbaord />} />
+        <Route path='/User/Fee-Details' element={<FeeData />} />
+        <Route path='/User/User-Attendance-Details' element={<GetAttendanceDetail />} />
+        <Route path="/Admin/Student-Attendance-Details" element={<GetAllStudentAttendanceDetail />} />
       </Routes>
      
     </Router>

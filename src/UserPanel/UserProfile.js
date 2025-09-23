@@ -3,6 +3,7 @@ import React, { useState, useEffect } from "react";
 import Layout from "../UserLayout";
 import { useParams,useNavigate } from "react-router-dom";
 import Select from "react-select";
+import swal from "sweetalert";
 function UserProfile()
 {
     const [fileName, setFileName] = useState("");
@@ -40,8 +41,15 @@ const handleFileChange = (e) => {
       };
     }
   };
+const showAlert = (msg) => {
+    swal("Dear "+localStorage.getItem("UserName")+" !", msg, "success");
+  };
 
+  const showError=(err)=>{
+    swal("Dear "+localStorage.getItem("UserName")+" !", err, "error");
 
+  }
+  
     var hadleDataofStudent = async () => {
         try {
             const response = await fetch(
@@ -160,7 +168,14 @@ const handleFileChange = (e) => {
             );
             const data = await response.json();
             console.log("Saved successfully:", data);
-            alert(data.Message);
+           if(data.Code=="200")
+            {
+            showAlert(data.Message);
+            }
+            else
+            {
+                showError(data.Message)
+            }
             hadleDataofStudent();
         }
         catch (error) {
@@ -220,8 +235,17 @@ try{
 
         );
         const data = await response.json();
+        debugger
             console.log("Saved successfully:", data);
-            alert(data.Message);
+            if(data.Code=="200")
+            {
+            showAlert(data.Message);
+            }
+            else
+            {
+                showError(data.Message)
+            }
+            //alert(data.Message);
             hadleAttendanceOfStudent();
     }
     catch(error)
