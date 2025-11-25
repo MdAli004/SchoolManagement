@@ -181,7 +181,7 @@ return(
                                 <td>{std.Title}</td>
                                 <td>{std.BoardName}</td>
                                 <td>{std.Remark}</td>
-                                <td><a  href={`http://localhost:44304${std.DocFile}`} target="_blank">View</a> </td>
+                                <td><a className="AnchorSubmit" href={`http://localhost:44304${std.DocFile}`} target="_blank">View</a> </td>
                                 <td>{std.createdDate}</td>
                                 <td>
                                     <button className="BtnEdit" onClick={()=>EditStudyMaterial(std)}>Edit</button>

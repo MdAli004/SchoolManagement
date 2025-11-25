@@ -241,7 +241,7 @@ margin:10px;
     outline: none;
     border: none;
     color:white;
-    box-shadow: 4px 3px 7px -1px; 
+    box-shadow: 0px 4px 9px 0px black;
     margin:2px;
     }
     table thead tr {
@@ -326,6 +326,20 @@ height :45px;
     {
     padding:5px
     }
+    .AnchorSubmit
+    {
+    height: 25px;
+   
+    background: #6da7a7;
+    outline: none;
+    border: none;
+    box-shadow: 4px 3px 13px -1px black;
+    /* margin: 3px; */
+    padding: 2px 12px;
+    text-decoration: none;
+    color: white;
+}
+   
         
         `}
         </style>
@@ -338,6 +352,8 @@ height :45px;
         <button onClick={()=>navigate("/Admin/studycomponents")}>Study Material</button>
         <button onClick={()=>navigate("/Admin/MCQ")}>MCQ</button>
         <button onClick={()=>navigate("/Admin/Student-Attendance-Details")}>Attendance </button>
+        <button onClick={()=>navigate("/Admin/Add-Daily-Task")}>Daily Task </button>
+        
 
          {/* <button onClick={() => navigate("/Login")}>Login</button> */}
         </nav>

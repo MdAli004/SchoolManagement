@@ -2,6 +2,7 @@
 import React, { useState, useEffect } from "react";
 import Layout from "./Layout";
 import { BrowserRouter as Router, Routes, Route, useNavigate } from "react-router-dom";
+import Imng from "./Media/Log.jpg"
 
 function Login()
 {
@@ -60,18 +61,31 @@ catch (err){
 
 }
     return(
-<div>
+<div  > 
+     
+
+     <div style={{
+        backgroundImage: `url(${Imng})`,
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+        backgroundRepeat: "no-repeat",
+        height: "100vh",
+       filter:"blur(2px)"
+      }} ></div>
     <style>
         {
             `
-            .Loginform{
-                 height: 300px;
-    width: 500px;
-    margin-top: 10%;
-    padding: 10px;
-    margin-left: 37%;
-    background: linear-gradient(98deg, #aaeedfff, #f1c7eeff);
-        box-shadow: 29px 37px 135px 57px;
+           
+            .Loginform
+            {
+               position: absolute;
+                border: 2px solid white;
+                width: 498px;
+                height: 360px;
+                top: 25%;  
+                left: 33%;
+                background: #0000006b;
+   filter: none;
             }
         .Contentdiv{
         width:80%;
@@ -82,7 +96,8 @@ catch (err){
     width: 100%;
     outline: none;
     border-radius: 10px;
-   
+       background: transparent;
+    color: white;
     border: 1px solid #6da7a7;
     margin: 5px;
     padding: 0px;
@@ -93,7 +108,7 @@ catch (err){
     outline: none;
     height: 37px;
     box-shadow: 3px 3px 10px 0px;
-    background: transparent;
+    background: #acfbabcf;
     color: black;
     border-radius: 5px;
     margin-left: 68%;
@@ -102,8 +117,11 @@ catch (err){
     width: 100px;
     font-size: 17px;
 }
+    label{
+    color:white
+    }
 form h2{
-text-align:center;
+text-align:center;color:white;
 }
             `
         }

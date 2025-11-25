@@ -186,37 +186,37 @@ function GetAttendanceDetail() {
                                     <td>{row.St_Name}</td>
 
                                     <td>{row.MonthName}</td>
-                                    <td>{row.day1}</td>
-                                    <td>{row.day2}</td>
-                                    <td>{row.day3}</td>
-                                    <td>{row.day4}</td>
-                                    <td>{row.day5}</td>
-                                    <td>{row.day6}</td>
-                                    <td>{row.day7}</td>
-                                    <td>{row.day8}</td>
-                                    <td>{row.day9}</td>
-                                    <td>{row.day10}</td>
-                                    <td>{row.day11}</td>
-                                    <td>{row.day12}</td>
-                                    <td>{row.day13}</td>
-                                    <td>{row.day14}</td>
-                                    <td>{row.day15}</td>
-                                    <td>{row.day16}</td>
-                                    <td>{row.day17}</td>
-                                    <td>{row.day18}</td>
-                                    <td>{row.day19}</td>
-                                    <td>{row.day20}</td>
-                                    <td>{row.day21}</td>
-                                    <td>{row.day22}</td>
-                                    <td>{row.day23}</td>
-                                    <td>{row.day24}</td>
-                                    <td>{row.day25}</td>
-                                    <td>{row.day26}</td>
-                                    <td>{row.day27}</td>
-                                    <td>{row.day28}</td>
-                                    <td>{row.day29}</td>
-                                    <td>{row.day30}</td>
-                                    <td>{row.day31}</td>
+                                    <td>{row.day1=="P"?"P":"A"}</td>
+                                    <td>{row.day2=="P"?"P":"A"}</td>
+                                    <td>{row.day3=="P"?"P":"A"}</td>
+                                    <td>{row.day4=="P"?"P":"A"}</td>
+                                    <td>{row.day5=="P"?"P":"A"}</td>
+                                    <td>{row.day6=="P"?"P":"A"}</td>
+                                    <td>{row.day7=="P"?"P":"A"}</td>
+                                    <td>{row.day8=="P"?"P":"A"}</td>
+                                    <td>{row.day9=="P"?"P":"A"}</td>
+                                    <td>{row.day10=="P"?"P":"A"}</td>
+                                    <td>{row.day11=="P"?"P":"A"}</td>
+                                    <td>{row.day12=="P"?"P":"A"}</td>
+                                    <td>{row.day13=="P"?"P":"A"}</td>
+                                    <td>{row.day14=="P"?"P":"A"}</td>
+                                    <td>{row.day15=="P"?"P":"A"}</td>
+                                    <td>{row.day16=="P"?"P":"A"}</td>
+                                    <td>{row.day17=="P"?"P":"A"}</td>
+                                    <td>{row.day18=="P"?"P":"A"}</td>
+                                    <td>{row.day19=="P"?"P":"A"}</td>
+                                    <td>{row.day20=="P"?"P":"A"}</td>
+                                    <td>{row.day21=="P"?"P":"A"}</td>
+                                    <td>{row.day22=="P"?"P":"A"}</td>
+                                    <td>{row.day23=="P"?"P":"A"}</td>
+                                    <td>{row.day24=="P"?"P":"A"}</td>
+                                    <td>{row.day25=="P"?"P":"A"}</td>
+                                    <td>{row.day26=="P"?"P":"A"}</td>
+                                    <td>{row.day27=="P"?"P":"A"}</td>
+                                    <td>{row.day28=="P"?"P":"A"}</td>
+                                    <td>{row.day29=="P"?"P":"A"}</td>
+                                    <td>{row.day30=="P"?"P":"A"}</td>
+                                    <td>{row.day31=="P"?"P":"A"}</td>
 
                                 </tr>
                             ))}

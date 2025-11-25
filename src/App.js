@@ -1,7 +1,6 @@
 import logo from './logo.svg';
 import React from 'react';
 import { BrowserRouter as Router, Routes, Route, useNavigate } from 'react-router-dom';
-
 import Layout from "./Layout";
 import StudendRegistration  from "./StudendRegistration";
 import StudentMarksAct from "./StudentMarks";
@@ -22,6 +21,8 @@ import FeeData from './UserPanel/FeeDetails';
 import GetAttendanceDetail from './UserPanel/AttendanceDetail';
 import GetAllAttendanceDetail from './AdminPanel/AttendanceDetail';
 import GetAllStudentAttendanceDetail from './AdminPanel/AttendanceDetail';
+import DailyTask from './AdminPanel/DailyTask';
+import GetSubmittedDetail from './AdminPanel/GetsubmittedTask';
 function HomePage() {
   const navigate = useNavigate();
 
@@ -87,6 +88,8 @@ function App() {
         <Route path='/User/Fee-Details' element={<FeeData />} />
         <Route path='/User/User-Attendance-Details' element={<GetAttendanceDetail />} />
         <Route path="/Admin/Student-Attendance-Details" element={<GetAllStudentAttendanceDetail />} />
+        <Route path='/Admin/Add-Daily-Task' element={<DailyTask />} />
+        <Route path='/Admin/Get-All-Submitted-task/:TaskKey' element={<GetSubmittedDetail />} />
       </Routes>
      
     </Router>

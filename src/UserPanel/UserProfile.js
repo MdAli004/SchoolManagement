@@ -326,7 +326,7 @@ return(
    
     }
     .FieldSection{
-    width:60%;
+    width:61%;
     float:left;
     }
     .NewformSection

@@ -23,7 +23,7 @@ const hadleDataofStudent=async()=>{
         }
 
         const data = await response.json();
-        debugger
+        
          setStudent(data.Table[0]);
          setStudentData(data.Table1);
          const totalMarks = data.Table1.reduce((sum, student) => sum + (student.Marks || 0), 0);

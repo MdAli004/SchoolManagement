@@ -205,15 +205,14 @@ margin:10px;
     box-shadow: 4px 3px 7px -1px; 
     margin:2px;
     }
-.BtnSuccess
-   
+.BtnSuccess   
     {
     height: 25px;    
     background: teal;
     outline: none;
     border: none;
     color:white;
-    box-shadow: 4px 3px 7px -1px; 
+    box-shadow: 0px 4px 9px 0px black;
     margin:2px;
     }
     table thead tr {
