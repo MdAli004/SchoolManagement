@@ -40,7 +40,7 @@ const formatDate = (dateStr) => {
     hour: "2-digit",
     minute: "2-digit",
     hour12: false     // 24-hour format, remove if you want AM/PM
-  }).replace(",", ""); // remove extra comma
+  }).replace(",", ""); 
 };
 
 useEffect(() => {
